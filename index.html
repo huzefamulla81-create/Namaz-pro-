@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152b">
+<title>Namaz Pro</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:linear-gradient(145deg,#07152b,#102b46,#07152b);
+ color:white;font-family:Arial,sans-serif;
+ min-height:100vh
+}
+header{text-align:center;padding:24px 0}
+.logo{
+ width:76px;height:76px;margin:auto;
+ display:grid;place-items:center;
+ font-size:38px;border-radius:25px;
+ background:linear-gradient(145deg,#ffffff55,#ffffff08);
+ border:1px solid #ffffff55;
+ box-shadow:0 8px 30px #0008
+}
+h1{margin:12px 0 4px;letter-spacing:2px}
+.sub{color:#b8cce0;font-size:13px}
+.card{
+ background:linear-gradient(135deg,#ffffff20,#ffffff08);
+ border:1px solid #ffffff30;
+ border-radius:20px;padding:18px;margin:14px 0;
+ box-shadow:0 10px 30px #0003;
+ backdrop-filter:blur(15px)
+}
+h2{font-size:17px;margin:0 0 15px}
+.prayer{display:flex;justify-content:space-between;
+ padding:13px 0;border-bottom:1px solid #ffffff20}
+.prayer:last-child{border:0}
+small{color:#b8cce0}
+button{
+ border:0;border-radius:12px;padding:12px;
+ background:#b5d8ee;color:#10243b;
+ font-weight:bold;cursor:pointer
+}
+input,select{
+ width:100%;padding:12px;border-radius:10px;
+ border:1px solid #ffffff40;background:#142b43;
+ color:white;margin:8px 0
+}
+.action{width:100%;margin-top:8px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.nav button{background:#ffffff18;color:white;border:1px solid #ffffff30}
+footer{text-align:center;color:#9eb4ca;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">💧</div>
+ <h1>NAMAZ PRO</h1>
+ <div class="sub">Your Daily Islamic Companion</div>
+</header>
+
+<section class="card">
+ <small>YOUR LOCATION</small>
+ <h2>Jamkhandi, Karnataka</h2>
+ <p id="date"></p>
+ <h2>Prayer Times</h2>
+ <div id="prayers"></div>
+</section>
+
+<section class="card">
+ <h2>Prayer Settings</h2>
+ <div id="settings"></div>
+</section>
+
+<section class="card">
+ <h2>Islamic Features</h2>
+ <div class="nav">
+ <button onclick="show('Quran')">📖<br>Quran</button>
+ <button onclick="show('Surah')">🌙<br>Surah</button>
+ <button onclick="show('Kalma')">☪️<br>Kalma</button>
+ <button onclick="show('Tasbeeh')">📿<br>Tasbeeh</button>
+ <button onclick="show('Qibla')">🧭<br>Qibla</button>
+ <button onclick="show('Calendar')">📅<br>Calendar</button>
+ </div>
+ <div id="feature" style="margin-top:15px"></div>
+</section>
+
+<section class="card">
+ <h2>Audio Settings</h2>
+ <p class="sub">Upload a separate MP3 for every prayer.</p>
+ <div id="audio"></div>
+</section>
+
+<footer> NAMAZ PRO • Islamic Prayer Companion </footer>
+
+<script>
+const names=["Fajr","Dhuhr","Asr","Maghrib","Isha","Jumu'ah"];
+const times={
+ Fajr:"05:38",Dhuhr:"12:29",Asr:"16:28",
+ Maghrib:"18:04",Isha:"19:21","Jumu'ah":"12:29"
+};
+
+document.getElementById("date").textContent=
+new Date().toDateString();
+
+function render(){
+ document.getElementById("prayers").innerHTML=
+ names.map(n=>`
+ <div class="prayer">
+ <b>${n}</b><span>${times[n]}</span>
+ </div>`).join("");
+
+ document.getElementById("settings").innerHTML=
+ names.map(n=>`
+ <label>${n} Time</label>
+ <input type="time" id="time-${n}" value="${times[n]}"
+ onchange="times['${n}']=this.value">
+ `).join("");
+
+ document.getElementById("audio").innerHTML=
+ names.map(n=>`
+ <div class="prayer"><b>${n}</b></div>
+ <input type="file" accept="audio/mpeg,audio/*"
+ id="file-${n}">
+ <button class="action" onclick="preview('${n}')">
+ Preview ${n} Audio
+ </button>
+ `).join("");
+}
+
+let player;
+function preview(n){
+ const file=document.getElementById("file-"+n).files[0];
+ if(!file){alert("Please select an MP3 file first.");return;}
+ if(player)player.pause();
+ player=new Audio(URL.createObjectURL(file));
+ player.play();
+}
+
+function show(name){
+ document.getElementById("feature").innerHTML=
+ "<h2>"+name+"</h2><p>Welcome to "+name+
+ " section of Namaz Pro.</p>";
+}
+render();
+</script>
+</body>
+</html>
