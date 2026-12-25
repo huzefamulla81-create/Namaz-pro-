@@ -1,102 +1,129 @@
-
 const prayerNames = [
-  "Fajr",
-  "Dhuhr",
-  "Asr",
-  "Maghrib",
-  "Isha",
-  "Jumu'ah"
+    "Fajr",
+    "Dhuhr",
+    "Asr",
+    "Maghrib",
+    "Isha",
+    "Jumu'ah"
 ];
 
 const prayerTimes = {
-  Fajr: "05:38",
-  Dhuhr: "12:29",
-  Asr: "16:28",
-  Maghrib: "18:04",
-  Isha: "19:21",
-  "Jumu'ah": "12:29"
+    "Fajr": "05:38",
+    "Dhuhr": "12:29",
+    "Asr": "16:28",
+    "Maghrib": "18:04",
+    "Isha": "19:21",
+    "Jumu'ah": "12:29"
 };
 
+const audioFiles = {};
+let audioPlayer = null;
+
 function updateDate() {
-  const date = new Date();
-  document.getElementById("date").textContent =
-    date.toDateString();
+    const dateElement = document.getElementById("date");
+
+    if (dateElement) {
+        dateElement.textContent =
+            new Date().toDateString();
+    }
 }
 
 function renderPrayers() {
-  const container = document.getElementById("prayers");
+    const area = document.getElementById("prayers");
 
-  container.innerHTML = prayerNames.map(name => `
-    <div class="prayer">
-      <b>${name}</b>
-      <span>${prayerTimes[name]}</span>
-    </div>
-  `).join("");
+    if (!area) return;
+
+    area.innerHTML = prayerNames.map(name => `
+        <div class="prayer-row">
+            <strong>${name}</strong>
+            <span>${prayerTimes[name]}</span>
+        </div>
+    `).join("");
 }
 
 function renderSettings() {
-  const container = document.getElementById("settings");
+    const area = document.getElementById("settings");
 
-  container.innerHTML = prayerNames.map(name => `
-    <label>${name} Time</label>
-    <input
-      type="time"
-      id="time-${name}"
-      value="${prayerTimes[name]}"
-      onchange="changeTime('${name}', this.value)"
-    >
-  `).join("");
+    if (!area) return;
+
+    area.innerHTML = prayerNames.map((name, index) => `
+        <div class="setting-row">
+            <strong>${name}</strong>
+            <input
+                type="time"
+                id="time-${index}"
+                value="${prayerTimes[name]}"
+                onchange="changeTime(${index}, this.value)"
+            >
+        </div>
+    `).join("");
 }
 
-function changeTime(name, value) {
-  prayerTimes[name] = value;
-  renderPrayers();
+function changeTime(index, value) {
+    const name = prayerNames[index];
+
+    if (!name || !value) return;
+
+    prayerTimes[name] = value;
+    renderPrayers();
 }
 
 function renderAudio() {
-  const container = document.getElementById("audio");
+    const area = document.getElementById("audio");
 
-  container.innerHTML = prayerNames.map(name => `
-    <div class="prayer">
-      <b>${name} Audio</b>
-    </div>
-    <input
-      type="file"
-      accept="audio/*"
-      id="file-${name}"
-    >
-    <button class="action"
-      onclick="previewAudio('${name}')">
-      Preview Audio
-    </button>
-  `).join("");
+    if (!area) return;
+
+    area.innerHTML = prayerNames.map((name, index) => `
+        <div class="audio-row">
+            <strong>${name} Adhan</strong>
+            <input
+                type="file"
+                id="file-${index}"
+                accept="audio/mpeg,audio/mp3,audio/*"
+            >
+            <button onclick="previewAudio(${index})">
+                Preview
+            </button>
+        </div>
+    `).join("");
 }
 
-let audioPlayer = null;
+function previewAudio(index) {
+    const input = document.getElementById("file-" + index);
 
-function previewAudio(name) {
-  const file = document.getElementById("file-" + name).files[0];
+    if (!input || !input.files || !input.files[0]) {
+        alert("Please select an MP3 file first.");
+        return;
+    }
 
-  if (!file) {
-    alert("Please select an audio file first.");
-    return;
-  }
+    if (audioPlayer) {
+        audioPlayer.pause();
+    }
 
-  if (audioPlayer) {
-    audioPlayer.pause();
-  }
+    audioPlayer = new Audio(
+        URL.createObjectURL(input.files[0])
+    );
 
-  audioPlayer = new Audio(URL.createObjectURL(file));
-  audioPlayer.play();
+    audioPlayer.play();
 }
 
-function showFeature(name) {
-  document.getElementById("feature").innerHTML =
-    "<h2>" + name + "</h2>" +
-    "<p>Welcome to Namaz Pro " + name + " section.</p>";
+function show(name) {
+    const area = document.getElementById("feature");
+
+    if (!area) return;
+
+    area.innerHTML = `
+        <h2>${name}</h2>
+        <p>${name} section of Namaz Pro.</p>
+        <p>More Islamic features will be added here.</p>
+    `;
 }
 
-updateDate();
-renderPrayers();
-renderSettings();
-renderAudio();
+function startApp() {
+    updateDate();
+    renderPrayers();
+    renderSettings();
+    renderAudio();
+}
+
+document.addEventListener("DOMContentLoaded", startApp);
