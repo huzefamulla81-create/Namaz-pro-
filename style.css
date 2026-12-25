@@ -1,0 +1,119 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #061426, #102e4b, #07152b);
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 28px 0;
+}
+
+.logo {
+  width: 82px;
+  height: 82px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff55, #ffffff08);
+  border: 1px solid #ffffff55;
+  box-shadow: 0 10px 30px #0008;
+  backdrop-filter: blur(20px);
+}
+
+h1 {
+  margin-top: 14px;
+  letter-spacing: 3px;
+}
+
+.sub {
+  color: #b8cce0;
+  font-size: 13px;
+}
+
+.card {
+  background: linear-gradient(135deg, #ffffff20, #ffffff08);
+  border: 1px solid #ffffff30;
+  border-radius: 22px;
+  padding: 20px;
+  margin: 15px 0;
+  box-shadow: 0 10px 30px #0003;
+  backdrop-filter: blur(18px);
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.prayer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.prayer:last-child {
+  border-bottom: none;
+}
+
+button {
+  border: 0;
+  border-radius: 13px;
+  padding: 13px;
+  background: #b5d8ee;
+  color: #10243b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #ffffff40;
+  background: #142b43;
+  color: white;
+  margin: 9px 0;
+}
+
+.action {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.nav button {
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #ffffff30;
+  min-height: 75px;
+}
+
+footer {
+  text-align: center;
+  color: #9eb4ca;
+  font-size: 12px;
+  padding: 25px;
+}
