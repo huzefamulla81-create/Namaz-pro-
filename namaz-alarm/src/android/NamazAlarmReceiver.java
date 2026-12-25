@@ -1,0 +1,33 @@
+
+package com.namazpro.alarm;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+
+public class NamazAlarmReceiver extends BroadcastReceiver {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+
+        String prayer = intent.getStringExtra("prayer");
+
+        if (prayer == null) {
+            prayer = "Prayer";
+        }
+
+        Intent serviceIntent = new Intent(
+            context,
+            NamazAlarmService.class
+        );
+
+        serviceIntent.putExtra("prayer", prayer);
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            context.startForegroundService(serviceIntent);
+        } else {
+            context.startService(serviceIntent);
+        }
+    }
+}
