@@ -1,0 +1,32 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<widget id="com.namazpro.app"
+        version="1.0.0"
+        xmlns="http://www.w3.org/ns/widgets"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+    <name>Namaz Pro</name>
+
+    <description>
+        Premium Islamic Prayer and Adhan App
+    </description>
+
+    <author email="support@namazpro.app">
+        Namaz Pro
+    </author>
+
+    <content src="index.html" />
+
+    <access origin="*" />
+
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="Fullscreen" value="false" />
+    <preference name="Orientation" value="portrait" />
+
+    <preference name="AndroidWindowSplashScreenBackground"
+                value="#07152b" />
+
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+</widget>
