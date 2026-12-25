@@ -1,0 +1,31 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+    xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    id="com.namazpro.alarm"
+    version="1.0.0">
+
+    <name>NamazProAlarm</name>
+
+    <platform name="android">
+
+        <config-file target="AndroidManifest.xml"
+                     parent="/manifest">
+
+            <uses-permission
+                android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+            <uses-permission
+                android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+
+            <uses-permission
+                android:name="android.permission.WAKE_LOCK"/>
+
+        </config-file>
+
+        <source-file
+            src="src/android/NamazAlarm.java"
+            target-dir="src/com/namazpro/alarm"/>
+
+    </platform>
+</plugin>
