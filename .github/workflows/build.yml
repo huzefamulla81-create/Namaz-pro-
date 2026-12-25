@@ -1,0 +1,54 @@
+
+name: Build Namaz Pro APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Cordova
+        run: npm install -g cordova
+
+      - name: Create Cordova project
+        run: |
+          cordova create namaz-build com.namazpro.app "Namaz Pro"
+          cp config.xml namaz-build/config.xml
+          cp index.html namaz-build/www/index.html
+          cp style.css namaz-build/www/style.css
+          cp script.js namaz-build/www/script.js
+
+      - name: Add Android platform and alarm plugin
+        working-directory: namaz-build
+        run: |
+          cordova platform add android@13.0.0
+          cordova plugin add ../namaz-alarm
+
+      - name: Build APK
+        working-directory: namaz-build
+        run: cordova build android
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Namaz-Pro-APK
+          path: namaz-build/platforms/android/app/build/outputs/apk/debug/app-debug.apk
